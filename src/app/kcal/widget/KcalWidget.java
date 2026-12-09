@@ -43,14 +43,15 @@ public class KcalWidget extends AppWidgetProvider {
     private static void render(Context context, AppWidgetManager mgr, int[] ids) {
         List<Store.Entry> entries = Store.today(context);
         int total = Store.total(entries);
-        Store.Look look = Store.lookFor(total);
+        int limit = Store.limit(context);
+        Store.Look look = Store.lookFor(total, limit);
 
         RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.widget);
         v.setInt(R.id.root, "setBackgroundResource", look.widgetBg);
 
         v.setTextViewText(R.id.total, Store.fmt(total));
-        v.setTextViewText(R.id.limit, " / " + Store.fmt(Store.LIMIT));
-        String sub = Store.remainingText(total);
+        v.setTextViewText(R.id.limit, " / " + Store.fmt(limit));
+        String sub = Store.remainingText(total, limit);
         if (!entries.isEmpty()) {
             Store.Entry last = entries.get(entries.size() - 1);
             sub += " · " + last.name + " " + last.cal;
@@ -60,11 +61,11 @@ public class KcalWidget extends AppWidgetProvider {
         int[] texts = {R.id.label, R.id.plus, R.id.total, R.id.limit, R.id.sub};
         for (int id : texts) v.setTextColor(id, look.text);
 
-        int progress = Math.min(total, Store.LIMIT);
+        int progress = Math.min(total, limit);
         v.setViewVisibility(R.id.bar_light, look.darkBar ? View.GONE : View.VISIBLE);
         v.setViewVisibility(R.id.bar_dark, look.darkBar ? View.VISIBLE : View.GONE);
-        v.setProgressBar(R.id.bar_light, Store.LIMIT, progress, false);
-        v.setProgressBar(R.id.bar_dark, Store.LIMIT, progress, false);
+        v.setProgressBar(R.id.bar_light, limit, progress, false);
+        v.setProgressBar(R.id.bar_dark, limit, progress, false);
 
         Intent open = new Intent(context, LogActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

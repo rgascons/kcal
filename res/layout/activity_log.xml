@@ -11,6 +11,9 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground"
         android:background="@drawable/pill_green">
 
         <TextView
@@ -80,7 +83,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Tap an item to delete it. Resets at midnight."
+        android:text="Tap an item to delete it. Tap the total to change your limit. Resets at midnight."
         android:textSize="12sp"
         android:textColor="#FF9E9E9E" />
 </LinearLayout>

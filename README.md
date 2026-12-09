@@ -1,6 +1,6 @@
 # Kcal: daily calorie widget for Android
 
-A home-screen widget that tracks calories against a 2,000 kcal daily limit.
+A home-screen widget that tracks calories against a daily limit (2,000 kcal unless you change it).
 
 ![The widget in its four colors: green under 1,500, yellow from 1,500, orange from 1,900, red at 2,000 and over](docs/widget-colors.png)
 
@@ -9,7 +9,9 @@ A home-screen widget that tracks calories against a 2,000 kcal daily limit.
 <sub>Images are rendered previews built from the app's layout files, not screenshots from a device.</sub>
 
 - Tap the widget, type a line like `banana 105`, press Enter.
-- Widget color: green below 1,500, yellow from 1,500, orange from 1,900, red from 2,000.
+- Widget color: green, then yellow from 75% of the limit, orange from 95%, red from 100%.
+  With the default 2,000 that's yellow at 1,500, orange at 1,900, red at 2,000.
+- Tap the total at the top of the pop-up to set your own limit (500 to 10,000).
 - Tap an entry in the list to delete it. The total resets at midnight.
 - Data stays on the phone (SharedPreferences), no internet permission.
 
@@ -33,4 +35,4 @@ It is not committed to this repo.
 - `src/app/kcal/widget/Store.java`: storage, the color thresholds, and parsing a typed line.
 - `src/app/kcal/widget/KcalWidget.java`: the widget and its midnight refresh.
 - `src/app/kcal/widget/LogActivity.java`: the pop-up for adding and deleting entries.
-- `LIMIT`, `YELLOW_AT`, `ORANGE_AT` and `RED_AT` at the top of `Store.java` set the limit and colors.
+- `DEFAULT_LIMIT`, `YELLOW_PCT` and `ORANGE_PCT` at the top of `Store.java` set the default limit and where the colors change.

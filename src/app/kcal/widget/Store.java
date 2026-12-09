@@ -15,10 +15,14 @@ import java.util.regex.Pattern;
 
 /** Today's food log, kept in SharedPreferences under one key per day. */
 final class Store {
-    static final int LIMIT = 2000;
-    static final int YELLOW_AT = 1500;
-    static final int ORANGE_AT = 1900;
-    static final int RED_AT = 2000;
+    static final int DEFAULT_LIMIT = 2000;
+    static final int MIN_LIMIT = 500;
+    static final int MAX_LIMIT = 10000;
+    /** Colors switch at these percentages of the limit: 1,500 / 1,900 / 2,000 for a 2,000 limit. */
+    static final int YELLOW_PCT = 75;
+    static final int ORANGE_PCT = 95;
+
+    private static final String KEY_LIMIT = "limit";
 
     private static final String PREFS = "kcal";
     private static final String DAY_PREFIX = "d_";
@@ -51,10 +55,10 @@ final class Store {
         }
     }
 
-    static Look lookFor(int total) {
-        if (total >= RED_AT) return new Look(R.drawable.bg_red, R.drawable.pill_red, 0xFFFFFFFF, false);
-        if (total >= ORANGE_AT) return new Look(R.drawable.bg_orange, R.drawable.pill_orange, 0xFF1A1A1A, true);
-        if (total >= YELLOW_AT) return new Look(R.drawable.bg_yellow, R.drawable.pill_yellow, 0xFF1A1A1A, true);
+    static Look lookFor(int total, int limit) {
+        if (total >= limit) return new Look(R.drawable.bg_red, R.drawable.pill_red, 0xFFFFFFFF, false);
+        if (total * 100L >= limit * (long) ORANGE_PCT) return new Look(R.drawable.bg_orange, R.drawable.pill_orange, 0xFF1A1A1A, true);
+        if (total * 100L >= limit * (long) YELLOW_PCT) return new Look(R.drawable.bg_yellow, R.drawable.pill_yellow, 0xFF1A1A1A, true);
         return new Look(R.drawable.bg_green, R.drawable.pill_green, 0xFFFFFFFF, false);
     }
 
@@ -62,11 +66,23 @@ final class Store {
         return String.format(Locale.getDefault(), "%,d", n);
     }
 
-    static String remainingText(int total) {
-        int left = LIMIT - total;
+    static String remainingText(int total, int limit) {
+        int left = limit - total;
         if (left > 0) return fmt(left) + " left";
         if (left == 0) return "Limit reached";
         return fmt(-left) + " over";
+    }
+
+    /** The user's daily limit, 2,000 unless they changed it. */
+    static int limit(Context c) {
+        return prefs(c).getInt(KEY_LIMIT, DEFAULT_LIMIT);
+    }
+
+    /** Saves a new daily limit. Returns false, saving nothing, if it is outside MIN_LIMIT..MAX_LIMIT. */
+    static boolean setLimit(Context c, int limit) {
+        if (limit < MIN_LIMIT || limit > MAX_LIMIT) return false;
+        prefs(c).edit().putInt(KEY_LIMIT, limit).apply();
+        return true;
     }
 
     private static String todayKey() {
