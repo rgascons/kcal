@@ -2,6 +2,12 @@
 
 A home-screen widget that tracks calories against a 2,000 kcal daily limit.
 
+![The widget in its four colors: green under 1,500, yellow from 1,500, orange from 1,900, red at 2,000 and over](docs/widget-colors.png)
+
+![The widget on a home screen, and the pop-up for logging food that opens when you tap it](docs/home-and-log.png)
+
+<sub>Images are rendered previews built from the app's layout files, not screenshots from a device.</sub>
+
 - Tap the widget, type a line like `banana 105`, press Enter.
 - Widget color: green below 1,500, yellow from 1,500, orange from 1,900, red from 2,000.
 - Tap an entry in the list to delete it. The total resets at midnight.

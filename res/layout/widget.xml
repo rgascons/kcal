@@ -19,7 +19,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="TODAY"
+            android:text="KCAL TODAY"
             android:textSize="11sp"
             android:letterSpacing="0.1"
             android:textStyle="bold"
@@ -48,7 +48,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="0"
-            android:textSize="32sp"
+            android:textSize="28sp"
             android:textStyle="bold"
             android:includeFontPadding="false"
             android:textColor="#FFFFFFFF" />
@@ -57,7 +57,7 @@
             android:id="@+id/limit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text=" / 2,000 kcal"
+            android:text=" / 2,000"
             android:textSize="13sp"
             android:textColor="#FFFFFFFF"
             android:alpha="0.85" />

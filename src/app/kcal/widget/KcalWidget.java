@@ -49,7 +49,7 @@ public class KcalWidget extends AppWidgetProvider {
         v.setInt(R.id.root, "setBackgroundResource", look.widgetBg);
 
         v.setTextViewText(R.id.total, Store.fmt(total));
-        v.setTextViewText(R.id.limit, " / " + Store.fmt(Store.LIMIT) + " kcal");
+        v.setTextViewText(R.id.limit, " / " + Store.fmt(Store.LIMIT));
         String sub = Store.remainingText(total);
         if (!entries.isEmpty()) {
             Store.Entry last = entries.get(entries.size() - 1);
